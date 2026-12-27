@@ -40,6 +40,10 @@ _copy:
 	ldr	x5, _rel_stack_base
 
 _entry:
+	dsb	sy
+	ic	iallu
+	dsb	sy
+	isb
 	br	x5
 
 _dead: /* we should never get here */

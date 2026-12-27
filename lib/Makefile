@@ -9,6 +9,10 @@ lib-y += console/console.o
 # unic (neatlibc still temporarily resides)
 lib-y += unic/string.o
 
+# Android boot v3/v4 and GPT helpers
+lib-y += android_boot.o
+lib-y += gpt.o
+
 lib-$(CONFIG_LIBFDT) += \
 	libfdt/fdt.o \
 	libfdt/fdt_ro.o \

@@ -4,6 +4,7 @@
  * Copyright (c) 2026, Igor Belwon <igor.belwon@mentallysanemainliners.org>
  */
 
+#include <drivers/ramdisk-handler.h>
 #include <main/boot.h>
 #include <string.h>
 
@@ -11,7 +12,12 @@ void arch_load_kernel(void* kernel, void* dt, void* ramdisk)
 {
 	memcpy((void*)CONFIG_PAYLOAD_ENTRY, kernel, (unsigned long) &kernel_size);
 #ifndef CONFIG_RAMDISK_NO_COPY
+#ifdef CONFIG_LIBFDT
+	if (!ramdisk_handler_has_override())
+		__optimized_memcpy((void*)CONFIG_RAMDISK_ENTRY, ramdisk, (unsigned long) &ramdisk_size);
+#else
 	__optimized_memcpy((void*)CONFIG_RAMDISK_ENTRY, ramdisk, (unsigned long) &ramdisk_size);
+#endif
 #endif
 	load_kernel_and_jump(dt, 0, 0, 0, (void*)CONFIG_PAYLOAD_ENTRY);
 }

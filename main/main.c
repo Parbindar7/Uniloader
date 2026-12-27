@@ -9,6 +9,9 @@
 #include <main/boot.h>
 #include <main/main.h>
 #include <lib/debug.h>
+#ifdef CONFIG_LIBFDT
+#include <lib/libfdt/libfdt.h>
+#endif
 
 extern struct board_data board_ops;
 
@@ -25,7 +28,7 @@ static void print_splash(void)
 	printk(KERN_INFO, "welcome to uniLoader %s on %s\n", VER_TAG, board_ops.name);
 }
 
-void main(void* dt, void* kernel, void* ramdisk)
+void main(void* dt, void* kernel, void* ramdisk, void* sboot_dt)
 {
 	early_console_init();
 	INITCALL(board_ops.ops.early_init);
@@ -35,6 +38,13 @@ void main(void* dt, void* kernel, void* ramdisk)
 	print_splash();
 
 	INITCALL(board_ops.ops.late_init);
+
+#if defined(__aarch64__) && defined(CONFIG_LIBFDT)
+	if (sboot_dt && fdt_check_header(sboot_dt) == 0) {
+		printk(KERN_INFO, "using bootloader DTB at %p\n", sboot_dt);
+		dt = sboot_dt;
+	}
+#endif
 
 	boot_kernel(dt, kernel, ramdisk);
 

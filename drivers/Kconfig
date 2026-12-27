@@ -11,6 +11,12 @@ menu "Drivers"
 		help
 		    Say Y if you have a device with the Samsung Exynos SPEEDY bus.
 
+	config EXYNOS_UFS
+		bool "Read-only Exynos 9610/9611 UFSHCI driver"
+		default n
+		help
+		    Minimal read-only UFS driver reusing S-Boot link initialization.
+
 	config MEDIATEK_MCUSYS
 		bool "Support for MediaTek MCUSYS"
 		depends on MEDIATEK
